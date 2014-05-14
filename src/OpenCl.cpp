@@ -315,7 +315,6 @@ void OpenCl::buildKernels()
 	// pre_hydo.cl
 	std::string file = "pre_hydro.cl";
 	maxCourantNumber = buildKernel(file, "maxCourantNumber");
-	wetting = buildKernel(file, "wetting");
 
 	// boundary.cl
 	file = "boundary.cl";
@@ -411,11 +410,6 @@ void OpenCl::setKernelArgs()
 		maxCourantNumber.setArg(5, qxu_d);
 		maxCourantNumber.setArg(6, qyu_d);
 		maxCourantNumber.setArg(7, courant_d);
-
-		wetting.setArg(0, constants_d);
-		wetting.setArg(1, IWET_d);
-		wetting.setArg(2, iact_d);
-		wetting.setArg(3, etu_d);
 
 		// boundary.cl
 		boundaryWlTime.setArg(0, bcWlTime_d);
@@ -621,9 +615,17 @@ void OpenCl::setKernelArgs()
 }
 
 
-void OpenCl::preHydro(const Constants &constants, const bool dtConstant,
-		const float dtMin, const float dtMax, const float beta,
-		const float cori, const float courantFactor, float &dt)
+void OpenCl::preHydro(const Constants &constants,
+					  const std::vector<cl_uint> &IWET,
+					  std::vector<cl_uint> &iact,
+					  std::vector<cl_float> &etu,
+					  const bool dtConstant,
+					  const float dtMin,
+					  const float dtMax,
+					  const float beta,
+					  const float cori,
+					  const float courantFactor,
+					  float &dt)
 {
 	try {
 		if (!dtConstant) {
@@ -663,11 +665,61 @@ void OpenCl::preHydro(const Constants &constants, const bool dtConstant,
 		}
 
 		// Carry out wetting / drying check
-		queue.enqueueNDRangeKernel(wetting, cl::NullRange, globalWorkSz,
-				localWorkSz);
+		wetting(constants.dpMin, IWET, iact, etu);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
 	}
+}
+
+void OpenCl::wetting(const float dpMin,
+					 const std::vector<cl_uint> &IWET,
+					 std::vector<cl_uint> &iact,
+	 	             std::vector<cl_float> &etu)
+{
+	// Transfer data from device
+	queue.enqueueReadBuffer(iact_d, CL_FALSE, 0, domainClFloatSz, &iact[0]);
+	queue.enqueueReadBuffer(etu_d, CL_TRUE, 0, domainClFloatSz, &etu[0]);
+
+	// Search for the neighbouring wet cell with highest water level
+	// NOTE: This cannot be easily parallized since it reads and writes to
+	// not just etu[idx], but also etu[idx+-val]
+	for (unsigned int i = 1; i < globalWorkSz[1]-1; i++) {
+		for (unsigned int j = 1; j < globalWorkSz[0]-1; j++) {
+			const unsigned int idx = j + i * globalWorkSz[0];
+			if (IWET[idx] && !iact[idx]) {
+				cl_float *et_tmp = &etu[idx];
+
+				unsigned int idx_tmp = idx + 1;
+				if (iact[idx_tmp] && etu[idx_tmp] > *et_tmp) {
+					et_tmp = &etu[idx_tmp];
+				}
+
+				idx_tmp = idx - 1;
+				if (iact[idx_tmp] && etu[idx_tmp] > *et_tmp) {
+					et_tmp = &etu[idx_tmp];
+				}
+
+				idx_tmp = idx + globalWorkSz[0];
+				if (iact[idx_tmp] && etu[idx_tmp] > *et_tmp) {
+					et_tmp = &etu[idx_tmp];
+				}
+
+				idx_tmp = idx - globalWorkSz[0];
+				if (iact[idx_tmp] && etu[idx_tmp] > *et_tmp) {
+					et_tmp = &etu[idx_tmp];
+				}
+
+				// Increase wl in current cell and decrease in neighbour
+				if ((*et_tmp - etu[idx]) > (dpMin * 2.f)) {
+					etu[idx] = etu[idx] + dpMin;
+					*et_tmp = *et_tmp - dpMin;
+				}
+			}
+		}
+	}
+
+	// Transfer data to device
+	queue.enqueueWriteBuffer(etu_d, CL_TRUE, 0, domainClFloatSz, &etu[0]);
 }
 
 void OpenCl::boundaryConditions(const NumBC &numBC, const float time)

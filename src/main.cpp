@@ -191,8 +191,8 @@ int main(int argc, char* argv[])
 	utils::printProgressHeader();
 	while (time < time_sim) {
 		// Determine time step and carry out wetting / drying check
-		opencl.preHydro(constants, dt_constant, dt_min, dt_max, beta, cori,
-				courant_factor, dt);
+		opencl.preHydro(constants, IWET, iact, etu, dt_constant, dt_min, dt_max,
+				beta, cori, courant_factor, dt);
 
 		// Update current time and step number
 		time += dt;

@@ -46,9 +46,17 @@ public:
 
 	// Accessors
 	void printDetails();
-	void preHydro(const Constants &constants, const bool dtConstant,
-			const float dtMin, const float dtMax, const float beta,
-			const float cori, const float courantFactor, float &dt);
+	void preHydro(const Constants &constants,
+			  const std::vector<cl_uint> &IWET,
+			  std::vector<cl_uint> &iact,
+			  std::vector<cl_float> &etu,
+			  const bool dtConstant,
+			  const float dtMin,
+			  const float dtMax,
+			  const float beta,
+			  const float cori,
+			  const float courantFactor,
+			  float &dt);
 	void hydroX(const NumBC &numBC, const float time,
 			const SOLUTION_SCHEME solutionScheme);
 	void hydroY(const NumBC &numBC, const float time,
@@ -148,7 +156,6 @@ private:
 
 	// pre_hydo.cl
 	cl::Kernel maxCourantNumber;
-	cl::Kernel wetting;
 
 	// boundary.cl
 	cl::Kernel boundaryOpen;
@@ -193,6 +200,10 @@ private:
 	// -----------------------------------------------------------------------
 	cl::Kernel buildKernel(const std::string &filename,
 			const std::string &funcName);
+	void wetting(const float dpMin,
+			 	 const std::vector<cl_uint> &IWET,
+			 	 std::vector<cl_uint> &iact,
+			 	 std::vector<cl_float> &etu);
 	void boundaryConditions(const NumBC &numBC, const float time);
 };
 
