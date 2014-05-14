@@ -67,10 +67,10 @@ int main(int argc, char* argv[])
 	const unsigned int num_elements = num_rows * num_cols;
 	const unsigned int total_out = floor(time_sim / dt_out) + 1;
 
-	// Check if time step is adaptive
+	// Check if time step is adaptive (to nearest millisecond)
 	float dt = dt_max;
 	bool dt_constant = false;
-	if (dt_max - dt_min < 0.001) {
+	if (fabs(dt_max - dt_min) < 1e-3f) {
 		dt_constant = true;
 	}
 
