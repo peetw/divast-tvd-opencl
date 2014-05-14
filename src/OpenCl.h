@@ -42,7 +42,7 @@ public:
 	void initTempHydro(const Constants &constants, const bool dtConstant,
 			const float dt, const float beta, const float cori);
 	void buildKernels();
-	void setKernelArgs(const Constants &constants);
+	void setKernelArgs();
 
 	// Accessors
 	void printDetails();

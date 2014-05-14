@@ -168,7 +168,7 @@ int main(int argc, char* argv[])
 	// Build OpenCL kernels and set kernel args
 	// -----------------------------------------------------------------------
 	opencl.buildKernels();
-	opencl.setKernelArgs(constants);
+	opencl.setKernelArgs();
 
 
 	// -----------------------------------------------------------------------

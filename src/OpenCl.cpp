@@ -398,7 +398,7 @@ cl::Kernel OpenCl::buildKernel(const std::string &filename,
 	return kernel;
 }
 
-void OpenCl::setKernelArgs(const Constants &constants)
+void OpenCl::setKernelArgs()
 {
 	try {
 		// pre_hydo.cl
