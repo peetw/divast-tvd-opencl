@@ -21,9 +21,11 @@ __kernel void activeCellsMaxVals(__constant const Constants *constants,
 	const bool active = (dp > constants->dpMin);
 	iact[idx] = active;
 
-	// Max water elevation and velocity
+	// Max water elevation
+	etmax[idx] = (et > etmax[idx] ? et : etmax[idx]);
+
+	// Max velocity
 	if (active) {
-		etmax[idx] = (et > etmax[idx] ? et : etmax[idx]);
 		const float qx = qxu[idx];
 		const float qy = qyu[idx];
 		const float vel = sqrt(qx*qx + qy*qy) / dp;
