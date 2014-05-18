@@ -7,7 +7,7 @@ __constant const float ALPHA_SQ = (0.41*0.41) / (6.0*6.0);
 float parabolic(const float eddyCoef, const float qx, const float qy,
 		const float chz)
 {
-	return eddyCoef * sqrt(qx*qx + qy*qy) / chz*chz;
+	return eddyCoef * sqrt(qx*qx + qy*qy) / chz;
 }
 
 // ---------------------------------------------------------------------------
