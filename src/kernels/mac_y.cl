@@ -141,8 +141,8 @@ __kernel void macCorrY(__constant const Constants *constants,
 	if (iwet) {
 		// Load values into registers
 		const bool active = iact[idx];
-		const uint idx_next = idx + 1;
-		const uint idx_prev = idx - 1;
+		const uint idx_next = idx + get_global_size(0);
+		const uint idx_prev = idx - get_global_size(0);
 		const float etm_tmp = etm[idx];
 		const float qxm_tmp = qxm[idx];
 		const float qym_tmp = qym[idx];
