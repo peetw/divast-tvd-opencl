@@ -26,7 +26,7 @@ INCLUDES = -I/opt/AMDAPP/include -I/usr/local/cuda/include
 
 # Linker options
 LDFLAGS =
-LDPATHS = -L/opt/AMDAPP/lib -L/usr/local/cuda/lib64
+LDPATHS = -L/opt/AMDAPP/lib/x86_64 #-L/usr/local/cuda/lib64
 LDLIBS = -lconfig++ -lOpenCL
 
 # Non-file targets
