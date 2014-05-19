@@ -26,10 +26,7 @@ int main(int argc, char* argv[])
 	// Parse command line args
 	// -----------------------------------------------------------------------
 	std::string proj_file;
-	if (argc == 2) {
-		proj_file = argv[1];
-	} else if (argc == 5) {
-		utils::printHeader("Running tests");
+	if (utils::cmdLineArgExists(argc, argv, "-t")) {
 		unsigned int n_rows = 123;
 		unsigned int n_cols = 321;
 		if (utils::cmdLineArgExists(argc, argv, "-y")) {
@@ -39,10 +36,14 @@ int main(int argc, char* argv[])
 			n_cols = atoi(utils::getCmdLineArg(argc, argv, "-x"));
 		}
 
+		utils::printHeader("Running tests (x = " + std::to_string(n_cols) +
+				", y = " + std::to_string(n_rows) + ")");
 		Tests tests(CL_DEVICE_TYPE_GPU, 4, 0, n_rows, n_cols);
 		tests.run();
 
 		return 0;
+	} else if (argc == 2) {
+		proj_file = argv[1];
 	} else {
 		proj_file = "inp/project.cfg";
 	}
