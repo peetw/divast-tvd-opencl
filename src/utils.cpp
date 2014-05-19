@@ -2,6 +2,7 @@
 #include "utils.h"
 
 // System headers
+#include <algorithm>
 #include <cstdlib>
 #include <ctime>
 #include <iostream>
@@ -11,6 +12,23 @@
 #include <CL/cl.hpp>
 
 namespace utils {
+bool cmdLineArgExists(int argc, char **argv, const std::string &arg)
+{
+	char **end = argv + argc;
+    return std::find(argv, end, arg) != end;
+}
+
+char* getCmdLineArg(int argc, char **argv, const std::string &arg)
+{
+	char **end = argv + argc;
+    char **it = std::find(argv, end, arg);
+    if (it != end && ++it != end)
+    {
+        return *it;
+    }
+    return 0;
+}
+
 void warning(const std::string &msg)
 {
 	std::cerr << "\nWARNING: " << msg << "\n";

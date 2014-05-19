@@ -8,6 +8,8 @@
 #include <CL/cl.hpp>
 
 namespace utils {
+bool cmdLineArgExists(int argc, char **argv, const std::string &arg);
+char* getCmdLineArg(int argc, char **argv, const std::string &arg);
 void warning(const std::string &msg);
 void error(const std::string &msg);
 void clError(const cl::Error &e, const char* func);

@@ -10,6 +10,7 @@
 // Project headers
 #include "FileIO.h"
 #include "OpenCl.h"
+#include "Tests.h"
 #include "Timer.h"
 #include "types.h"
 #include "utils.h"
@@ -20,15 +21,36 @@ int main(int argc, char* argv[])
 	Timer timer_prog;
 	timer_prog.start();
 
+
 	// -----------------------------------------------------------------------
-	// Read in project file
+	// Parse command line args
 	// -----------------------------------------------------------------------
 	std::string proj_file;
-	if (argc > 1) {
+	if (argc == 2) {
 		proj_file = argv[1];
+	} else if (argc == 5) {
+		utils::printHeader("Running tests");
+		unsigned int n_rows = 123;
+		unsigned int n_cols = 321;
+		if (utils::cmdLineArgExists(argc, argv, "-y")) {
+			n_rows = atoi(utils::getCmdLineArg(argc, argv, "-y"));
+		}
+		if (utils::cmdLineArgExists(argc, argv, "-x")) {
+			n_cols = atoi(utils::getCmdLineArg(argc, argv, "-x"));
+		}
+
+		Tests tests(CL_DEVICE_TYPE_GPU, 4, 0, n_rows, n_cols);
+		tests.run();
+
+		return 0;
 	} else {
 		proj_file = "inp/project.cfg";
 	}
+
+
+	// -----------------------------------------------------------------------
+	// Read in project file
+	// -----------------------------------------------------------------------
 	FileIO file_io(proj_file);
 	file_io.printDetails();
 
