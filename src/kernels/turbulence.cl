@@ -18,7 +18,7 @@ float wallDistance(const uint numRows, const uint numCols, const uint row,
 		__global const uint *iact)
 {
 	// Search area
-	const uint num_cells = floor(dpCoef / dx) + 1;
+	const uint num_cells = ceil(dpCoef / dx);
 	const uint row_start = max(0, (int)row-(int)num_cells);
 	const uint row_stop = min(numRows, row+num_cells);
 	const uint col_start = max(0, (int)col-(int)num_cells);
