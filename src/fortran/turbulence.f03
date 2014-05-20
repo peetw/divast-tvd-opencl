@@ -20,6 +20,7 @@ CONTAINS
 
         ! LOCAL VARIABLES
         INTEGER :: I, J, IMTMP, IPTMP, JMTMP, JPTMP, N
+        REAL :: WALLDISTTMP
 
         ! DETERMINE SEARCH AREA
         N = FLOOR(TTMP / DX)
@@ -28,20 +29,21 @@ CONTAINS
         JMTMP = MAX(1, JPOS-N)
         JPTMP = MIN(JMAX, JPOS+N)
 
-        ! SEARCH FOR DRY CELLS
+        ! RETURN WATER DEPTH IF NO NEARBY CELLS ARE DRY
+        WALLDIST = TTMP
+
+        ! SEARCH FOR NEAREST DRY CELL
         DO J = JMTMP, JPTMP
             DO I = IMTMP, IPTMP
                 IF( .NOT.IACT(I,J) ) THEN
-                    WALLDIST = DX * SQRT(REAL((IPOS-I)**2) + REAL((JPOS-J)**2))
-                    IF( WALLDIST .LE. TTMP ) THEN
-                        RETURN
+                    WALLDISTTMP = DX * SQRT(REAL((IPOS-I)**2) + REAL((JPOS-J)**2))
+                    IF( WALLDISTTMP .LT. WALLDIST) THEN
+                        WALLDIST = WALLDISTTMP
                     END IF
                 END IF
             END DO
         END DO
 
-        ! RETURN WATER DEPTH IF NO NEARBY CELLS ARE DRY
-        WALLDIST = TTMP
         RETURN
 
     END FUNCTION WALLDIST

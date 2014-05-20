@@ -114,7 +114,7 @@ void Tests::initOpenCl(const cl_device_type deviceType,
 void Tests::initConstants()
 {
 	constants.roughnessScheme = CwRough;
-	constants.eddyScheme = Parabolic;
+	constants.eddyScheme = MixingLength;
 	constants.dx = 1;
 	constants.dpMin = 0.2;
 	constants.eddyCoef = 1 * sqrt(9.81);
@@ -177,7 +177,7 @@ void Tests::initArrays()
 			if (i == 0 || i == numRows-1 || j == 0 || j == numCols-1) {
 				IWET[idx] = 0;
 			} else {
-				const unsigned int min = 1;
+				const unsigned int min = 0;
 				const unsigned int max = 3;
 				IWET[idx] = min + rand() % (max - min + 1);
 			}

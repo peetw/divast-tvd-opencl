@@ -18,27 +18,30 @@ float wallDistance(const uint numRows, const uint numCols, const uint row,
 		__global const uint *iact)
 {
 	// Search area
-	const uint num_cells = floor(dpCoef / dx);
+	const uint num_cells = floor(dpCoef / dx) + 1;
 	const uint row_start = max(0, (int)row-(int)num_cells);
 	const uint row_stop = min(numRows, row+num_cells);
 	const uint col_start = max(0, (int)col-(int)num_cells);
 	const uint col_stop = min(numCols, col+num_cells);
 
-	// Search for dry cells
+	// Return water depth if no nearby cells are dry
+	float wall_distance = dpCoef;
+
+	// Search for nearest dry cell
 	for (uint i = row_start; i < row_stop; i++) {
 		for (uint j = col_start; j < col_stop; j++) {
 			if (!iact[j + i*numCols]) {
-				const float wall_distance = dx * sqrt(pown((float)row-i,2)
-						+ pown((float)col-j,2));
-				if (wall_distance <= dpCoef) {
-					return wall_distance;
+				const float x_sq = (col-j)*(col-j);
+				const float y_sq = (row-i)*(row-i);
+				const float wall_distance_tmp = dx * sqrt(x_sq + y_sq);
+				if (wall_distance_tmp < wall_distance) {
+					wall_distance = wall_distance_tmp;
 				}
 			}
 		}
 	}
 
-	// Return water depth if no nearby cells are dry
-	return dpCoef;
+	return wall_distance;
 }
 
 // ---------------------------------------------------------------------------
@@ -49,8 +52,8 @@ float mixingLength(const uint numRows, const uint numCols, const uint row,
 		__global const float *qx, __global const float *qy, const float dp,
 		const float chz, const float dx)
 {
-	const float vel_shear_sq = 9.81f * qx[idx]*qx[idx] + qy[idx]*qy[idx] /
-			chz*chz;
+	const float vel_shear_sq = 9.81f * (qx[idx]*qx[idx] + qy[idx]*qy[idx]) /
+			(chz*chz);
 	float dp_coef = 1.2f * dp;
 	if (dp_coef > dx) {
 		dp_coef = wallDistance(numRows, numCols, row, col, dp_coef, dx, iact);
