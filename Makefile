@@ -31,8 +31,8 @@ DEP_F03 = .depend_f03
 FC = gfortran
 
 # Compiler options
-FFLAGS := -c  -J $(DIR_MOD) -std=f2003 -O3 -march=native -mtune=native -pedantic-errors -Wall -Wextra -Werror
-CXXFLAGS = -c -std=c++0x -O3 -march=native -mtune=native -Wall -Werror -Wno-comment
+FFLAGS := -c -std=f2003 -J $(DIR_MOD) -O3 -march=native -mtune=native -pedantic-errors -Wall -Wextra -Werror
+CXXFLAGS = -c -std=c++11 -O3 -march=native -mtune=native -Wall -Werror -Wno-comment
 INCLUDES = -I/opt/AMDAPP/include
 
 # Linker options
