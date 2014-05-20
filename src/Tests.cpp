@@ -1091,8 +1091,13 @@ void Tests::bedShearStressTest()
 	// -----------------------------------------------------------------------
 	// HOST
 	// -----------------------------------------------------------------------
-	bed_shear_stress_(&IMAX, &JMAX, (int*)&constants.roughnessScheme, &H[0],
-			&VARCHZ[0], &iact_host[0], &etu_host[0], &qxu_host[0], &qyu_host[0], &vegporos_host[0], &taux_host[0], &tauy_host[0], &taumax_host[0]);
+	bed_shear_stress_(&IMAX, &JMAX, (int*)&constants.roughnessScheme, &IWET[0],
+			&iact_host[0], &IWET[0], &vegnpoints_host[0], &vegden_host[0],
+			&vegheight_host[0], &vegcd_host[0], &vegei_host[0],
+			&vegvogel_host[0], &vegheights_host[0], &vegareas_host[0],
+			&vegwidths_host[0], &H[0], &VARCHZ[0], &etu_host[0], &qxu_host[0],
+			&qyu_host[0], &vegporos_host[0], &taux_host[0], &tauy_host[0],
+			&taumax_host[0]);
 
 	// -----------------------------------------------------------------------
 	// DEVICE

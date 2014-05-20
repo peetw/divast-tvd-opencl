@@ -76,10 +76,6 @@ subroutine mac_pred_x(IMAX, JMAX, NFLCHZ, NFLEDV, DT, DX, DTDX, DTDXSQ, HDTDXG, 
 
                     ! TURBULENCE - Y DIRECTION
                     QYM(I,J) = QYTMP + DTDXSQ * EDV(I,J) * (QYL(IP1,J)-2.0*QYL(I,J)+QYL(IM1,J))
-
-!                    QYTMP = QYL(I,J) + DTDXSQ * EDV(I,J) * (QYL(IP1,J)-2.0*QYL(I,J)+QYL(IM1,J))
-!                    QYTMP = (QYL(IP1,J)-2.0*QYL(I,J)+QYL(IM1,J))
-!                    QYM(I,J) = QYTMP
                 ELSE
                     ! INACTIVE POINTS
                     QXM(I,J) = QXL(I,J)
