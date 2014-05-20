@@ -135,8 +135,8 @@ void Tests::initConstants()
 		constants_d = cl::Buffer(context, CL_MEM_READ_ONLY, sizeof(Constants));
 		vars_d = cl::Buffer(context, CL_MEM_READ_ONLY, sizeof(Vars));
 
-		queue.enqueueWriteBuffer(constants_d, CL_TRUE, 0, sizeof(Constants), &constants);
-		queue.enqueueWriteBuffer(vars_d, CL_TRUE, 0, sizeof(Vars), &vars);
+		queue.enqueueWriteBuffer(constants_d, CL_FALSE, 0, sizeof(Constants), &constants);
+		queue.enqueueWriteBuffer(vars_d, CL_FALSE, 0, sizeof(Vars), &vars);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
 	}
@@ -299,28 +299,28 @@ void Tests::initArraysOpenCl()
 		uvmax_d = cl::Buffer(context, CL_MEM_READ_WRITE, domainClFloatSz);
 		taumax_d = cl::Buffer(context, CL_MEM_READ_WRITE, domainClFloatSz);
 
-		queue.enqueueWriteBuffer(H_d, CL_TRUE, 0, domainClFloatSz, &H[0]);
-		queue.enqueueWriteBuffer(VARCHZ_d, CL_TRUE, 0, domainClFloatSz, &VARCHZ[0]);
-		queue.enqueueWriteBuffer(IWET_d, CL_TRUE, 0, domainClUIntSz, &IWET[0]);
-		queue.enqueueWriteBuffer(IALL_d, CL_TRUE, 0, domainClUIntSz, &IALL[0]);
-		queue.enqueueWriteBuffer(vegData_d, CL_TRUE, 0, vegDataSz, &vegData[0]);
-		queue.enqueueWriteBuffer(vegHeights_d, CL_TRUE, 0, vegHeightsSz, &vegHeights[0]);
-		queue.enqueueWriteBuffer(vegWidths_d, CL_TRUE, 0, vegWidthsSz, &vegWidths[0]);
-		queue.enqueueWriteBuffer(vegAreas_d, CL_TRUE, 0, vegAreasSz, &vegAreas[0]);
-		queue.enqueueWriteBuffer(iact_d, CL_TRUE, 0, domainClUIntSz, &iact_dev[0]);
-		queue.enqueueWriteBuffer(etu_d, CL_TRUE, 0, domainClFloatSz, &etu_dev[0]);
-		queue.enqueueWriteBuffer(qxu_d, CL_TRUE, 0, domainClFloatSz, &qxu_dev[0]);
-		queue.enqueueWriteBuffer(qyu_d, CL_TRUE, 0, domainClFloatSz, &qyu_dev[0]);
-		queue.enqueueWriteBuffer(etl_d, CL_TRUE, 0, domainClFloatSz, &etl_dev[0]);
-		queue.enqueueWriteBuffer(qxl_d, CL_TRUE, 0, domainClFloatSz, &qxl_dev[0]);
-		queue.enqueueWriteBuffer(qyl_d, CL_TRUE, 0, domainClFloatSz, &qyl_dev[0]);
-		queue.enqueueWriteBuffer(etm_d, CL_TRUE, 0, domainClFloatSz, &etm_dev[0]);
-		queue.enqueueWriteBuffer(qxm_d, CL_TRUE, 0, domainClFloatSz, &qxm_dev[0]);
-		queue.enqueueWriteBuffer(qym_d, CL_TRUE, 0, domainClFloatSz, &qym_dev[0]);
-		queue.enqueueWriteBuffer(taux_d, CL_TRUE, 0, domainClFloatSz, &taux_dev[0]);
-		queue.enqueueWriteBuffer(tauy_d, CL_TRUE, 0, domainClFloatSz, &tauy_dev[0]);
-		queue.enqueueWriteBuffer(etmax_d, CL_TRUE, 0, domainClFloatSz, &etmax_dev[0]);
-		queue.enqueueWriteBuffer(uvmax_d, CL_TRUE, 0, domainClFloatSz, &uvmax_dev[0]);
+		queue.enqueueWriteBuffer(H_d, CL_FALSE, 0, domainClFloatSz, &H[0]);
+		queue.enqueueWriteBuffer(VARCHZ_d, CL_FALSE, 0, domainClFloatSz, &VARCHZ[0]);
+		queue.enqueueWriteBuffer(IWET_d, CL_FALSE, 0, domainClUIntSz, &IWET[0]);
+		queue.enqueueWriteBuffer(IALL_d, CL_FALSE, 0, domainClUIntSz, &IALL[0]);
+		queue.enqueueWriteBuffer(vegData_d, CL_FALSE, 0, vegDataSz, &vegData[0]);
+		queue.enqueueWriteBuffer(vegHeights_d, CL_FALSE, 0, vegHeightsSz, &vegHeights[0]);
+		queue.enqueueWriteBuffer(vegWidths_d, CL_FALSE, 0, vegWidthsSz, &vegWidths[0]);
+		queue.enqueueWriteBuffer(vegAreas_d, CL_FALSE, 0, vegAreasSz, &vegAreas[0]);
+		queue.enqueueWriteBuffer(iact_d, CL_FALSE, 0, domainClUIntSz, &iact_dev[0]);
+		queue.enqueueWriteBuffer(etu_d, CL_FALSE, 0, domainClFloatSz, &etu_dev[0]);
+		queue.enqueueWriteBuffer(qxu_d, CL_FALSE, 0, domainClFloatSz, &qxu_dev[0]);
+		queue.enqueueWriteBuffer(qyu_d, CL_FALSE, 0, domainClFloatSz, &qyu_dev[0]);
+		queue.enqueueWriteBuffer(etl_d, CL_FALSE, 0, domainClFloatSz, &etl_dev[0]);
+		queue.enqueueWriteBuffer(qxl_d, CL_FALSE, 0, domainClFloatSz, &qxl_dev[0]);
+		queue.enqueueWriteBuffer(qyl_d, CL_FALSE, 0, domainClFloatSz, &qyl_dev[0]);
+		queue.enqueueWriteBuffer(etm_d, CL_FALSE, 0, domainClFloatSz, &etm_dev[0]);
+		queue.enqueueWriteBuffer(qxm_d, CL_FALSE, 0, domainClFloatSz, &qxm_dev[0]);
+		queue.enqueueWriteBuffer(qym_d, CL_FALSE, 0, domainClFloatSz, &qym_dev[0]);
+		queue.enqueueWriteBuffer(taux_d, CL_FALSE, 0, domainClFloatSz, &taux_dev[0]);
+		queue.enqueueWriteBuffer(tauy_d, CL_FALSE, 0, domainClFloatSz, &tauy_dev[0]);
+		queue.enqueueWriteBuffer(etmax_d, CL_FALSE, 0, domainClFloatSz, &etmax_dev[0]);
+		queue.enqueueWriteBuffer(uvmax_d, CL_FALSE, 0, domainClFloatSz, &uvmax_dev[0]);
 		queue.enqueueWriteBuffer(taumax_d, CL_TRUE, 0, domainClFloatSz, &taumax_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -565,7 +565,7 @@ void Tests::wettingTest()
 	// DEVICE
 	// -----------------------------------------------------------------------
 	try {
-		queue.enqueueReadBuffer(iact_d, CL_TRUE, 0, domainClUIntSz, &iact_dev[0]);
+		queue.enqueueReadBuffer(iact_d, CL_FALSE, 0, domainClUIntSz, &iact_dev[0]);
 		queue.enqueueReadBuffer(etu_d, CL_TRUE, 0, domainClFloatSz, &etu_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -607,7 +607,7 @@ void Tests::wettingTest()
 	}
 
 	try {
-		queue.enqueueWriteBuffer(etu_d, CL_TRUE, 0, domainClFloatSz, &etu_dev[0]);
+		queue.enqueueWriteBuffer(etu_d, CL_FALSE, 0, domainClFloatSz, &etu_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
 	}
@@ -633,9 +633,9 @@ void Tests::macPredDryingTest()
 	try {
 		queue.enqueueNDRangeKernel(macPredDrying, cl::NullRange, globalWorkSz,
 						localWorkSz);
-		queue.enqueueReadBuffer(iact_d, CL_TRUE, 0, domainClUIntSz, &iact_dev[0]);
-		queue.enqueueReadBuffer(etl_d, CL_TRUE, 0, domainClFloatSz, &etl_dev[0]);
-		queue.enqueueReadBuffer(qxl_d, CL_TRUE, 0, domainClFloatSz, &qxl_dev[0]);
+		queue.enqueueReadBuffer(iact_d, CL_FALSE, 0, domainClUIntSz, &iact_dev[0]);
+		queue.enqueueReadBuffer(etl_d, CL_FALSE, 0, domainClFloatSz, &etl_dev[0]);
+		queue.enqueueReadBuffer(qxl_d, CL_FALSE, 0, domainClFloatSz, &qxl_dev[0]);
 		queue.enqueueReadBuffer(qyl_d, CL_TRUE, 0, domainClFloatSz, &qyl_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -698,8 +698,8 @@ void Tests::macPredXTest()
 	try {
 		queue.enqueueNDRangeKernel(macPredX, cl::NullRange, globalWorkSz,
 								localWorkSz);
-		queue.enqueueReadBuffer(etm_d, CL_TRUE, 0, domainClFloatSz, &etm_dev[0]);
-		queue.enqueueReadBuffer(qxm_d, CL_TRUE, 0, domainClFloatSz, &qxm_dev[0]);
+		queue.enqueueReadBuffer(etm_d, CL_FALSE, 0, domainClFloatSz, &etm_dev[0]);
+		queue.enqueueReadBuffer(qxm_d, CL_FALSE, 0, domainClFloatSz, &qxm_dev[0]);
 		queue.enqueueReadBuffer(qym_d, CL_TRUE, 0, domainClFloatSz, &qym_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -728,9 +728,9 @@ void Tests::macCorrDryingTest()
 	try {
 		queue.enqueueNDRangeKernel(macCorrDrying, cl::NullRange, globalWorkSz,
 						localWorkSz);
-		queue.enqueueReadBuffer(iact_d, CL_TRUE, 0, domainClUIntSz, &iact_dev[0]);
-		queue.enqueueReadBuffer(etm_d, CL_TRUE, 0, domainClFloatSz, &etm_dev[0]);
-		queue.enqueueReadBuffer(qxm_d, CL_TRUE, 0, domainClFloatSz, &qxm_dev[0]);
+		queue.enqueueReadBuffer(iact_d, CL_FALSE, 0, domainClUIntSz, &iact_dev[0]);
+		queue.enqueueReadBuffer(etm_d, CL_FALSE, 0, domainClFloatSz, &etm_dev[0]);
+		queue.enqueueReadBuffer(qxm_d, CL_FALSE, 0, domainClFloatSz, &qxm_dev[0]);
 		queue.enqueueReadBuffer(qym_d, CL_TRUE, 0, domainClFloatSz, &qym_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -794,8 +794,8 @@ void Tests::macCorrXTest()
 	try {
 		queue.enqueueNDRangeKernel(macCorrX, cl::NullRange, globalWorkSz,
 								localWorkSz);
-		queue.enqueueReadBuffer(etu_d, CL_TRUE, 0, domainClFloatSz, &etu_dev[0]);
-		queue.enqueueReadBuffer(qxu_d, CL_TRUE, 0, domainClFloatSz, &qxu_dev[0]);
+		queue.enqueueReadBuffer(etu_d, CL_FALSE, 0, domainClFloatSz, &etu_dev[0]);
+		queue.enqueueReadBuffer(qxu_d, CL_FALSE, 0, domainClFloatSz, &qxu_dev[0]);
 		queue.enqueueReadBuffer(qyu_d, CL_TRUE, 0, domainClFloatSz, &qyu_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -823,8 +823,8 @@ void Tests::tvdXTest()
 	try {
 		queue.enqueueNDRangeKernel(tvdX, cl::NullRange, globalWorkSz,
 									localWorkSz);
-		queue.enqueueReadBuffer(etm_d, CL_TRUE, 0, domainClFloatSz, &etl_dev[0]);
-		queue.enqueueReadBuffer(qxm_d, CL_TRUE, 0, domainClFloatSz, &qxl_dev[0]);
+		queue.enqueueReadBuffer(etm_d, CL_FALSE, 0, domainClFloatSz, &etl_dev[0]);
+		queue.enqueueReadBuffer(qxm_d, CL_FALSE, 0, domainClFloatSz, &qxl_dev[0]);
 		queue.enqueueReadBuffer(qym_d, CL_TRUE, 0, domainClFloatSz, &qyl_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -854,8 +854,8 @@ void Tests::tvdPostXTest()
 		tvdPost.setArg(8, 1);
 		queue.enqueueNDRangeKernel(tvdPost, cl::NullRange, globalWorkSz,
 						localWorkSz);
-		queue.enqueueReadBuffer(etu_d, CL_TRUE, 0, domainClFloatSz, &etu_dev[0]);
-		queue.enqueueReadBuffer(qxu_d, CL_TRUE, 0, domainClFloatSz, &qxu_dev[0]);
+		queue.enqueueReadBuffer(etu_d, CL_FALSE, 0, domainClFloatSz, &etu_dev[0]);
+		queue.enqueueReadBuffer(qxu_d, CL_FALSE, 0, domainClFloatSz, &qxu_dev[0]);
 		queue.enqueueReadBuffer(qyu_d, CL_TRUE, 0, domainClFloatSz, &qyu_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -917,8 +917,8 @@ void Tests::macPredYTest()
 	try {
 		queue.enqueueNDRangeKernel(macPredY, cl::NullRange, globalWorkSz,
 								localWorkSz);
-		queue.enqueueReadBuffer(etm_d, CL_TRUE, 0, domainClFloatSz, &etm_dev[0]);
-		queue.enqueueReadBuffer(qxm_d, CL_TRUE, 0, domainClFloatSz, &qxm_dev[0]);
+		queue.enqueueReadBuffer(etm_d, CL_FALSE, 0, domainClFloatSz, &etm_dev[0]);
+		queue.enqueueReadBuffer(qxm_d, CL_FALSE, 0, domainClFloatSz, &qxm_dev[0]);
 		queue.enqueueReadBuffer(qym_d, CL_TRUE, 0, domainClFloatSz, &qym_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -981,8 +981,8 @@ void Tests::macCorrYTest()
 	try {
 		queue.enqueueNDRangeKernel(macCorrY, cl::NullRange, globalWorkSz,
 								localWorkSz);
-		queue.enqueueReadBuffer(etu_d, CL_TRUE, 0, domainClFloatSz, &etu_dev[0]);
-		queue.enqueueReadBuffer(qxu_d, CL_TRUE, 0, domainClFloatSz, &qxu_dev[0]);
+		queue.enqueueReadBuffer(etu_d, CL_FALSE, 0, domainClFloatSz, &etu_dev[0]);
+		queue.enqueueReadBuffer(qxu_d, CL_FALSE, 0, domainClFloatSz, &qxu_dev[0]);
 		queue.enqueueReadBuffer(qyu_d, CL_TRUE, 0, domainClFloatSz, &qyu_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -1010,8 +1010,8 @@ void Tests::tvdYTest()
 	try {
 		queue.enqueueNDRangeKernel(tvdY, cl::NullRange, globalWorkSz,
 									localWorkSz);
-		queue.enqueueReadBuffer(etm_d, CL_TRUE, 0, domainClFloatSz, &etl_dev[0]);
-		queue.enqueueReadBuffer(qxm_d, CL_TRUE, 0, domainClFloatSz, &qxl_dev[0]);
+		queue.enqueueReadBuffer(etm_d, CL_FALSE, 0, domainClFloatSz, &etl_dev[0]);
+		queue.enqueueReadBuffer(qxm_d, CL_FALSE, 0, domainClFloatSz, &qxl_dev[0]);
 		queue.enqueueReadBuffer(qym_d, CL_TRUE, 0, domainClFloatSz, &qyl_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -1041,8 +1041,8 @@ void Tests::tvdPostYTest()
 		tvdPost.setArg(8, sizeof(cl_uint), const_cast<size_t*>(&globalWorkSz[0]));
 		queue.enqueueNDRangeKernel(tvdPost, cl::NullRange, globalWorkSz,
 						localWorkSz);
-		queue.enqueueReadBuffer(etu_d, CL_TRUE, 0, domainClFloatSz, &etu_dev[0]);
-		queue.enqueueReadBuffer(qxu_d, CL_TRUE, 0, domainClFloatSz, &qxu_dev[0]);
+		queue.enqueueReadBuffer(etu_d, CL_FALSE, 0, domainClFloatSz, &etu_dev[0]);
+		queue.enqueueReadBuffer(qxu_d, CL_FALSE, 0, domainClFloatSz, &qxu_dev[0]);
 		queue.enqueueReadBuffer(qyu_d, CL_TRUE, 0, domainClFloatSz, &qyu_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -1071,8 +1071,8 @@ void Tests::activeCellsMaxValsTest()
 	try {
 		queue.enqueueNDRangeKernel(activeCellsMaxVals, cl::NullRange,
 				globalWorkSz, localWorkSz);
-		queue.enqueueReadBuffer(iact_d, CL_TRUE, 0, domainClUIntSz, &iact_dev[0]);
-		queue.enqueueReadBuffer(etmax_d, CL_TRUE, 0, domainClFloatSz, &etmax_dev[0]);
+		queue.enqueueReadBuffer(iact_d, CL_FALSE, 0, domainClUIntSz, &iact_dev[0]);
+		queue.enqueueReadBuffer(etmax_d, CL_FALSE, 0, domainClFloatSz, &etmax_dev[0]);
 		queue.enqueueReadBuffer(uvmax_d, CL_TRUE, 0, domainClFloatSz, &uvmax_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -1105,8 +1105,8 @@ void Tests::bedShearStressTest()
 	try {
 		queue.enqueueNDRangeKernel(bedShearStress, cl::NullRange,
 				globalWorkSz, localWorkSz);
-		queue.enqueueReadBuffer(taux_d, CL_TRUE, 0, domainClFloatSz, &taux_dev[0]);
-		queue.enqueueReadBuffer(tauy_d, CL_TRUE, 0, domainClFloatSz, &tauy_dev[0]);
+		queue.enqueueReadBuffer(taux_d, CL_FALSE, 0, domainClFloatSz, &taux_dev[0]);
+		queue.enqueueReadBuffer(tauy_d, CL_FALSE, 0, domainClFloatSz, &tauy_dev[0]);
 		queue.enqueueReadBuffer(taumax_d, CL_TRUE, 0, domainClFloatSz, &taumax_dev[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);

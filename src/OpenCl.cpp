@@ -191,9 +191,9 @@ void OpenCl::initVegetation(std::vector<cl_float> &vegData,
 			vegAreas_d = cl::Buffer(context, CL_MEM_READ_ONLY, vegAreasSz);
 
 			// Transfer data to device
-			queue.enqueueWriteBuffer(vegData_d, CL_TRUE, 0, vegDataSz, &vegData[0]);
-			queue.enqueueWriteBuffer(vegHeights_d, CL_TRUE, 0, vegHeightsSz, &vegHeights[0]);
-			queue.enqueueWriteBuffer(vegWidths_d, CL_TRUE, 0, vegWidthsSz, &vegWidths[0]);
+			queue.enqueueWriteBuffer(vegData_d, CL_FALSE, 0, vegDataSz, &vegData[0]);
+			queue.enqueueWriteBuffer(vegHeights_d, CL_FALSE, 0, vegHeightsSz, &vegHeights[0]);
+			queue.enqueueWriteBuffer(vegWidths_d, CL_FALSE, 0, vegWidthsSz, &vegWidths[0]);
 			queue.enqueueWriteBuffer(vegAreas_d, CL_TRUE, 0, vegAreasSz, &vegAreas[0]);
 		} else {
 			// Initialize device buffers
@@ -232,15 +232,15 @@ void OpenCl::initInitialValues(std::vector<cl_float> &H,
 		uvmax_d = cl::Buffer(context, CL_MEM_READ_WRITE, domainClFloatSz);
 
 		// Transfer data to device
-		queue.enqueueWriteBuffer(H_d, CL_TRUE, 0, domainClFloatSz, &H[0]);
-		queue.enqueueWriteBuffer(etu_d, CL_TRUE, 0, domainClFloatSz, &etu[0]);
-		queue.enqueueWriteBuffer(qxu_d, CL_TRUE, 0, domainClFloatSz, &qxu[0]);
-		queue.enqueueWriteBuffer(qyu_d, CL_TRUE, 0, domainClFloatSz, &qyu[0]);
-		queue.enqueueWriteBuffer(VARCHZ_d, CL_TRUE, 0, domainClFloatSz, &VARCHZ[0]);
-		queue.enqueueWriteBuffer(IWET_d, CL_TRUE, 0, domainClUIntSz, &IWET[0]);
-		queue.enqueueWriteBuffer(IALL_d, CL_TRUE, 0, domainClUIntSz, &IALL[0]);
-		queue.enqueueWriteBuffer(iact_d, CL_TRUE, 0, domainClUIntSz, &iact[0]);
-		queue.enqueueWriteBuffer(etmax_d, CL_TRUE, 0, domainClFloatSz, &etmax[0]);
+		queue.enqueueWriteBuffer(H_d, CL_FALSE, 0, domainClFloatSz, &H[0]);
+		queue.enqueueWriteBuffer(etu_d, CL_FALSE, 0, domainClFloatSz, &etu[0]);
+		queue.enqueueWriteBuffer(qxu_d, CL_FALSE, 0, domainClFloatSz, &qxu[0]);
+		queue.enqueueWriteBuffer(qyu_d, CL_FALSE, 0, domainClFloatSz, &qyu[0]);
+		queue.enqueueWriteBuffer(VARCHZ_d, CL_FALSE, 0, domainClFloatSz, &VARCHZ[0]);
+		queue.enqueueWriteBuffer(IWET_d, CL_FALSE, 0, domainClUIntSz, &IWET[0]);
+		queue.enqueueWriteBuffer(IALL_d, CL_FALSE, 0, domainClUIntSz, &IALL[0]);
+		queue.enqueueWriteBuffer(iact_d, CL_FALSE, 0, domainClUIntSz, &iact[0]);
+		queue.enqueueWriteBuffer(etmax_d, CL_FALSE, 0, domainClFloatSz, &etmax[0]);
 		queue.enqueueWriteBuffer(uvmax_d, CL_TRUE, 0, domainClFloatSz, &uvmax[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -257,8 +257,8 @@ void OpenCl::initBedShearStress()
 		taumax_d = cl::Buffer(context, CL_MEM_READ_WRITE, domainClFloatSz);
 
 		// Transfer data to device
-		queue.enqueueWriteBuffer(taux_d, CL_TRUE, 0, domainClFloatSz, &zero[0]);
-		queue.enqueueWriteBuffer(tauy_d, CL_TRUE, 0, domainClFloatSz, &zero[0]);
+		queue.enqueueWriteBuffer(taux_d, CL_FALSE, 0, domainClFloatSz, &zero[0]);
+		queue.enqueueWriteBuffer(tauy_d, CL_FALSE, 0, domainClFloatSz, &zero[0]);
 		queue.enqueueWriteBuffer(taumax_d, CL_TRUE, 0, domainClFloatSz, &zero[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -284,11 +284,11 @@ void OpenCl::initTempHydro(const Constants &constants, const bool dtConstant,
 		}
 
 		// Transfer data to device
-		queue.enqueueWriteBuffer(etl_d, CL_TRUE, 0, domainClFloatSz, &zero[0]);
-		queue.enqueueWriteBuffer(qxl_d, CL_TRUE, 0, domainClFloatSz, &zero[0]);
-		queue.enqueueWriteBuffer(qyl_d, CL_TRUE, 0, domainClFloatSz, &zero[0]);
-		queue.enqueueWriteBuffer(etm_d, CL_TRUE, 0, domainClFloatSz, &zero[0]);
-		queue.enqueueWriteBuffer(qxm_d, CL_TRUE, 0, domainClFloatSz, &zero[0]);
+		queue.enqueueWriteBuffer(etl_d, CL_FALSE, 0, domainClFloatSz, &zero[0]);
+		queue.enqueueWriteBuffer(qxl_d, CL_FALSE, 0, domainClFloatSz, &zero[0]);
+		queue.enqueueWriteBuffer(qyl_d, CL_FALSE, 0, domainClFloatSz, &zero[0]);
+		queue.enqueueWriteBuffer(etm_d, CL_FALSE, 0, domainClFloatSz, &zero[0]);
+		queue.enqueueWriteBuffer(qxm_d, CL_FALSE, 0, domainClFloatSz, &zero[0]);
 		queue.enqueueWriteBuffer(qym_d, CL_TRUE, 0, domainClFloatSz, &zero[0]);
 
 		// Initialize buffer to hold variables that can change between timesteps
@@ -634,7 +634,6 @@ void OpenCl::preHydro(const Constants &constants,
 					globalWorkSzReduction, localWorkSzReduction);
 
 			std::vector<cl_float> courant(numElementsReduction, 0);
-			queue.finish();
 			queue.enqueueReadBuffer(courant_d, CL_TRUE, 0,
 					numElementsReduction * sizeof(cl_float), &courant[0]);
 
@@ -661,7 +660,7 @@ void OpenCl::preHydro(const Constants &constants,
 			vars.dtG = dt * 9.81;
 			vars.dtCori = dt * cori;
 
-			queue.enqueueWriteBuffer(vars_d, CL_TRUE, 0, sizeof(Vars), &vars);
+			queue.enqueueWriteBuffer(vars_d, CL_FALSE, 0, sizeof(Vars), &vars);
 		}
 
 		// Carry out wetting / drying check
@@ -719,7 +718,7 @@ void OpenCl::wetting(const float dpMin,
 	}
 
 	// Transfer data to device
-	queue.enqueueWriteBuffer(etu_d, CL_TRUE, 0, domainClFloatSz, &etu[0]);
+	queue.enqueueWriteBuffer(etu_d, CL_FALSE, 0, domainClFloatSz, &etu[0]);
 }
 
 void OpenCl::boundaryConditions(const NumBC &numBC, const float time)
@@ -914,10 +913,10 @@ void OpenCl::getDomainData(std::vector<cl_float> &etu,
 		std::vector<cl_float> &tauy)
 {
 	try {
-		queue.enqueueReadBuffer(etu_d, CL_TRUE, 0, domainClFloatSz, &etu[0]);
-		queue.enqueueReadBuffer(qxu_d, CL_TRUE, 0, domainClFloatSz, &qxu[0]);
-		queue.enqueueReadBuffer(qyu_d, CL_TRUE, 0, domainClFloatSz, &qyu[0]);
-		queue.enqueueReadBuffer(taux_d, CL_TRUE, 0, domainClFloatSz, &taux[0]);
+		queue.enqueueReadBuffer(etu_d, CL_FALSE, 0, domainClFloatSz, &etu[0]);
+		queue.enqueueReadBuffer(qxu_d, CL_FALSE, 0, domainClFloatSz, &qxu[0]);
+		queue.enqueueReadBuffer(qyu_d, CL_FALSE, 0, domainClFloatSz, &qyu[0]);
+		queue.enqueueReadBuffer(taux_d, CL_FALSE, 0, domainClFloatSz, &taux[0]);
 		queue.enqueueReadBuffer(tauy_d, CL_TRUE, 0, domainClFloatSz, &tauy[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
@@ -929,8 +928,8 @@ void OpenCl::getMaxValues(std::vector<cl_float> &etmax,
 		std::vector<cl_float> &taumax)
 {
 	try {
-		queue.enqueueReadBuffer(etmax_d, CL_TRUE, 0, domainClFloatSz, &etmax[0]);
-		queue.enqueueReadBuffer(uvmax_d, CL_TRUE, 0, domainClFloatSz, &uvmax[0]);
+		queue.enqueueReadBuffer(etmax_d, CL_FALSE, 0, domainClFloatSz, &etmax[0]);
+		queue.enqueueReadBuffer(uvmax_d, CL_FALSE, 0, domainClFloatSz, &uvmax[0]);
 		queue.enqueueReadBuffer(taumax_d, CL_TRUE, 0, domainClFloatSz, &taumax[0]);
 	} catch(cl::Error &e) {
 		utils::clError(e, __FUNCTION__);
