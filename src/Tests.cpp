@@ -113,14 +113,14 @@ void Tests::initOpenCl(const cl_device_type deviceType,
 
 void Tests::initConstants()
 {
-	constants.roughnessScheme = CwRough;
+	constants.roughnessScheme = CwTrans;
 	constants.eddyScheme = MixingLength;
-	constants.dx = 1;
+	constants.dx = 2.5;
 	constants.dpMin = 0.2;
-	constants.eddyCoef = 1 * sqrt(9.81);
+	constants.eddyCoef = 1.2 * sqrt(9.81);
 
-	const float beta = 1;
-	const float latitude_ang = 0;
+	const float beta = 1.016;
+	const float latitude_ang = 25.3;
 	const float cori = M_PI * sin(latitude_ang * (M_PI/180.0)) / 21600.0;
 
 	vars.dt = 0.1;

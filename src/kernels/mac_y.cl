@@ -79,7 +79,7 @@ __kernel void macPredY(__constant const Constants *constants,
 				qym_tmp = qyl_tmp - vars->dtDxBeta * (advec_next.y - advec.y);
 
 				// Coriolis force - y direction
-				qym_tmp = qym_tmp + vars->dtCori * qxl_tmp;
+				qym_tmp = qym_tmp - vars->dtCori * qxl_tmp;
 
 				// Vegetative drag force - y direction
 				const float vel = sqrt(qxl_tmp*qxl_tmp + qyl_tmp*qyl_tmp) / dp;
@@ -198,7 +198,7 @@ __kernel void macCorrY(__constant const Constants *constants,
 				qyu_tmp = qyu_tmp - vars->dtDxBeta * (advec.y - advec_prev.y);
 
 				// Coriolis force - y direction
-				qyu_tmp = qyu_tmp + vars->dtCori * qym_tmp;
+				qyu_tmp = qyu_tmp - vars->dtCori * qxm_tmp;
 
 				// Vegetative drag force - y direction
 				const float vel = sqrt(qxm_tmp*qxm_tmp + qym_tmp*qym_tmp) / dp;
