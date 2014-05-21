@@ -537,10 +537,10 @@ void FileIO::readInitialValues(std::vector<cl_float> &H,
 		getline(file, line);
 
 		// Control values
-		const int numRows = cfg->lookup("control.num-rows");
-		const int numCols = cfg->lookup("control.num-cols");
+		const int num_rows = cfg->lookup("control.num-rows");
+		const int num_cols = cfg->lookup("control.num-cols");
 		const float dp_min = cfg->lookup("constants.min-water-depth");
-		size_t count = 0;
+		int count = 0;
 
 		// Read data
 		while (getline(file, line)) {
@@ -550,13 +550,13 @@ void FileIO::readInitialValues(std::vector<cl_float> &H,
 			iss >> i >> j;
 
 			// Check cell idices are valid
-			if (i <= 0 || j <= 0 || i > numRows || j > numCols) {
+			if (i <= 0 || j <= 0 || i > num_rows || j > num_cols) {
 				utils::error("Incorrect I or J index at line  " + filename
 						+ ":" + std::to_string(count+2));
 			}
 			i--;
 			j--;
-			const unsigned int idx = j + i * numCols;
+			const unsigned int idx = j + i * num_cols;
 
 			// Redefining iwet to a value > numVegTypes+1 each time
 			// ensures that error is thrown if iwet not read in
@@ -593,20 +593,20 @@ void FileIO::readInitialValues(std::vector<cl_float> &H,
 			count++;
 		}
 
-		// Check that correct number of cells were read in
-		const size_t num_cells = numRows * numCols;
-		if (count != num_cells) {
+		// Check that correct number of elements were read in
+		const int num_elements = num_rows * num_cols;
+		if (count != num_elements) {
 			utils::error("Incorrect number of 'cells' in file: " + filename);
 		}
 
 		// Determine IALL
-		for (int i = 0; i < numRows; i++) {
-			for (int j = 0; j < numCols; j++) {
-				const int idx = j + i * numCols;
-				const unsigned int row_prev = std::max(0, idx-numCols);
-				const unsigned int row_next = std::min(numRows-1, i+numCols);
+		for (int i = 0; i < num_rows; i++) {
+			for (int j = 0; j < num_cols; j++) {
+				const int idx = j + i * num_cols;
+				const unsigned int row_prev = std::max(0, idx-num_cols);
+				const unsigned int row_next = std::min(num_elements-1, idx+num_cols);
 				const unsigned int col_prev = std::max(0, idx-1);
-				const unsigned int col_next = std::min(numCols-1, idx+1);
+				const unsigned int col_next = std::min(num_elements-1, idx+1);
 				if (IWET[idx] || IWET[row_prev] || IWET[row_next] ||
 						IWET[col_prev] || IWET[col_next]) {
 					IALL[idx] = true;
