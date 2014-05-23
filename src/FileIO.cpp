@@ -681,7 +681,7 @@ void FileIO::writeMonitData(const std::vector<cl_float> &H,
 
 	// Get data for each monitoring point
 	for (unsigned int i = 0; i < points.size(); i++) {
-		const unsigned int idx = points[0].s[0] + points[0].s[1] * numCols;
+		const unsigned int idx = points[i].s[0] + points[i].s[1] * numCols;
 		if (i == points.size()-1) {
 			sprintf(buf, "%11.4e  %11.4e  %11.4e  %11.4e  %11.4e  %11.4e",
 					H[idx], etu[idx], qxu[idx], qyu[idx], taux[idx], tauy[idx]);
