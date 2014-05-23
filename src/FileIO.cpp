@@ -220,9 +220,9 @@ void FileIO::readParams(Constants &constants, SOLUTION_SCHEME &solutionScheme,
 			utils::error("constants.momentum-correction must be positive");
 		}
 
-		if (cfg->lookup("control.eddy-viscosity-scheme") == "Parabolic") {
+		if (constants.eddyScheme == Parabolic) {
 			constants.eddyCoef = sqrt(9.81) *
-					(float)cfg->lookup("simulation-constants.eddy-coefficient");
+					(float)cfg->lookup("constants.eddy-coefficient");
 			if (constants.eddyCoef <= 0) {
 				utils::error("constants.eddy-coefficient must be positive");
 			}
