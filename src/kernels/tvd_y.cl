@@ -53,7 +53,8 @@ __kernel void tvdY(__constant const Vars *vars, __global const uint *iact,
 
 				// Local Courant number
 				tmp = H[idx_prev] + etl_prev;
-				tmp = vars->dtDx * (fabs(qyl_prev/tmp) + sqrt(9.81f*tmp));
+				tmp = vars->dtDx * (fabs(qyl_prev/tmp)
+						+ native_sqrt(9.81f*tmp));
 				tmp = (tmp < 0.5f) ? 0.5f * tmp * (1.f-tmp) : 0.125f;
 
 				// Gplus
@@ -71,7 +72,8 @@ __kernel void tvdY(__constant const Vars *vars, __global const uint *iact,
 
 				// Local Courant number
 				tmp = H[idx] + etl_tmp;
-				tmp = vars->dtDx * (fabs(qyl_tmp/tmp) + sqrt(9.81f*tmp));
+				tmp = vars->dtDx * (fabs(qyl_tmp/tmp)
+						+ native_sqrt(9.81f*tmp));
 				tmp = (tmp < 0.5f) ? 0.5f * tmp * (1.f-tmp) : 0.125f;
 
 				// Gminus

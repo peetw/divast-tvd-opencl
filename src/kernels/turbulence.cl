@@ -7,7 +7,7 @@ __constant const float ALPHA_SQ = (0.41*0.41) / (6.0*6.0);
 float parabolic(const float eddyCoef, const float qx, const float qy,
 		const float chz)
 {
-	return eddyCoef * sqrt(qx*qx + qy*qy) / chz;
+	return eddyCoef * native_sqrt(qx*qx + qy*qy) / chz;
 }
 
 // ---------------------------------------------------------------------------
@@ -33,7 +33,7 @@ float wallDistance(const uint numRows, const uint numCols, const uint row,
 			if (!iact[j + i*numCols]) {
 				const float x_sq = (col-j)*(col-j);
 				const float y_sq = (row-i)*(row-i);
-				const float wall_distance_tmp = dx * sqrt(x_sq + y_sq);
+				const float wall_distance_tmp = dx * native_sqrt(x_sq + y_sq);
 				if (wall_distance_tmp < wall_distance) {
 					wall_distance = wall_distance_tmp;
 				}
@@ -67,5 +67,5 @@ float mixingLength(const uint numRows, const uint numCols, const uint row,
 			+ 0.5f * pown(qy[jp1]-qy[jm1], 2)
 			+ pown(0.5f*(qx[jp1]-qx[jm1]+qy[ip1]-qy[im1]), 2)) / (dx*dx);
 
-	return sqrt(ALPHA_SQ * vel_shear_sq + pown(0.41f*dp_coef, 4) * ssq);
+	return native_sqrt(ALPHA_SQ * vel_shear_sq + pown(0.41f*dp_coef, 4) * ssq);
 }

@@ -28,7 +28,7 @@ __kernel void activeCellsMaxVals(__constant const Constants *constants,
 	if (active) {
 		const float qx = qxu[idx];
 		const float qy = qyu[idx];
-		const float vel = sqrt(qx*qx + qy*qy) / dp;
+		const float vel = native_sqrt(qx*qx + qy*qy) / dp;
 		uvmax[idx] = (vel > uvmax[idx] ? vel : uvmax[idx]);
 	}
 }
@@ -72,11 +72,11 @@ __kernel void bedShearStress(__constant const Constants *constants,
 		// Calculate bed shear stress
 		const float veg_poros = vegPorosity(active, IWET[idx], vegData,
 				vegHeights, vegWidths, dp);
-		const float tmp = veg_poros * 9810.f * sqrt(qx*qx + qy*qy)
+		const float tmp = veg_poros * 9810.f * native_sqrt(qx*qx + qy*qy)
 				/ (dp*dp*chz*chz);
 		taux_tmp = tmp * qx;
 		tauy_tmp = tmp * qy;
-		const float tau = sqrt(taux_tmp*taux_tmp + tauy_tmp*tauy_tmp);
+		const float tau = native_sqrt(taux_tmp*taux_tmp + tauy_tmp*tauy_tmp);
 		const float tau_max = taumax[idx];
 		taumax[idx] = (tau > tau_max ? tau : tau_max);
 	}

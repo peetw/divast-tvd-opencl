@@ -18,7 +18,8 @@ __kernel void maxCourantNumber(const uint input_elements, __local float *scratch
 			const float dp = H[idx] + etu[idx];
 			const float qx = qxu[idx];
 			const float qy = qyu[idx];
-			const float courant_tmp = sqrt(9.81f*dp) + sqrt(qx*qx + qy*qy) / dp;
+			const float courant_tmp = native_sqrt(9.81f*dp) +
+					native_sqrt(qx*qx + qy*qy) / dp;
 			courant_max = (courant_tmp > courant_max ? courant_tmp : courant_max);
 		}
 		idx += get_global_size(0);

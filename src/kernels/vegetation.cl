@@ -67,7 +67,8 @@ float vegDrag(__constant const float *vegData,
 		const float cauchy = max(1.f, 1000.f * vel*vel * ap * height * width
 				/ vegData[veg_idx+1]);
 
-		return 0.5f * vegData[veg_idx+2] * ap * pow(cauchy, vegData[veg_idx+3])
+		return 0.5f * vegData[veg_idx+2] * ap
+				* native_powr(cauchy, vegData[veg_idx+3])
 				* vegData[veg_idx] * vel * q / dp;
 	}
 	return 0.f;

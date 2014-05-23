@@ -82,7 +82,8 @@ __kernel void macPredY(__constant const Constants *constants,
 				qym_tmp = qym_tmp - vars->dtCori * qxl_tmp;
 
 				// Vegetative drag force - y direction
-				const float vel = sqrt(qxl_tmp*qxl_tmp + qyl_tmp*qyl_tmp) / dp;
+				const float vel = native_sqrt(qxl_tmp*qxl_tmp + qyl_tmp*qyl_tmp)
+						/ dp;
 				const float veg_drag = vegDrag(vegData, vegHeights, vegAreas,
 						vegWidths, iwet, dp, vel, qyl_tmp);
 				qym_tmp = qym_tmp - vars->dt * veg_drag;
@@ -201,7 +202,8 @@ __kernel void macCorrY(__constant const Constants *constants,
 				qyu_tmp = qyu_tmp - vars->dtCori * qxm_tmp;
 
 				// Vegetative drag force - y direction
-				const float vel = sqrt(qxm_tmp*qxm_tmp + qym_tmp*qym_tmp) / dp;
+				const float vel = native_sqrt(qxm_tmp*qxm_tmp + qym_tmp*qym_tmp)
+						/ dp;
 				const float veg_drag = vegDrag(vegData, vegHeights, vegAreas,
 						vegWidths, iwet, dp, vel, qym_tmp);
 				qyu_tmp = qyu_tmp - vars->dt * veg_drag;
