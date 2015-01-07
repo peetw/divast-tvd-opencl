@@ -16,6 +16,6 @@ void clError(const cl::Error &e, const char* func);
 void printHeader(const std::string &msg);
 void printProgressHeader();
 void printProgress(const unsigned int totalOut, const unsigned int numTimeStep,
-		const float time);
+        const float time);
 std::string openClErrorStr(const cl_int err);
 }
